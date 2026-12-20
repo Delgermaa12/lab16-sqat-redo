@@ -26,11 +26,11 @@ EP, BVA, JUnit төлөвлөгөө: [`test-design.md`](./test-design.md). Ди�
 
 ## Илэрсэн алдаа
 
-| № | Starter код дахь мөр, алдаа | Спецификацийн дагуу | Барьсан тест ба улаан гаралт |
-|---|-----------------------------|---------------------|-------------------------------|
-| 1 | `TicketPricing.java:36` — `age <= 6` нь 6-г үнэгүй ангилсан | 6 нас хүүхдийн үнэ 5000 | `basePriceAtChildBoundaries`: `expected: <5000> but was: <0>` |
-| 2 | `TicketPricing.java:42` — ахмадын нөхцөл `age > 65` | 65 наснаас 4000 төгрөг | `basePriceAtSeniorBoundaries`: `expected: <4000> but was: <10000>` |
-| 3 | `TicketPricing.java:55` — weekend нэмэгдэл 5% (`price / 20`) | Суурь үнэд 20% нэмнэ | `finalPriceAtWeekendBoundary`: `expected: <12000> but was: <10500>`; `groupDiscountFollowsWeekendIncrease`: `expected: <10200> but was: <8925>` |
+| № | Starter код дахь мөр, алдаа | Төрөл | Спецификацийн дагуу | Барьсан тест ба улаан гаралт |
+|---|-----------------------------|-------|---------------------|-------------------------------|
+| 1 | `TicketPricing.java:36` — `age <= 6` нь 6-г үнэгүй ангилсан | Зааг / off-by-one | 6 нас хүүхдийн үнэ 5000 | `basePriceAtChildBoundaries`: `expected: <5000> but was: <0>` |
+| 2 | `TicketPricing.java:42` — ахмадын нөхцөл `age > 65` | Зааг / off-by-one | 65 наснаас 4000 төгрөг | `basePriceAtSeniorBoundaries`: `expected: <4000> but was: <10000>` |
+| 3 | `TicketPricing.java:55` — weekend нэмэгдэл 5% (`price / 20`) | Тооцоолол / тогтмол хувь | Суурь үнэд 20% нэмнэ | `finalPriceAtWeekendBoundary`: `expected: <12000> but was: <10500>`; `groupDiscountFollowsWeekendIncrease`: `expected: <10200> but was: <8925>` |
 
 Алдаа 3 хоёр тестийг унагасан ч нэг кодын байрлалын нэг алдаа. Засварын commit бүр зөвхөн `src/main` дахь кодыг өөрчилсөн.
 
@@ -53,6 +53,7 @@ Starter-ын JaCoCo үр дүн `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100%
 - `main` ruleset нь PR, `build` status check шаарддаг; approvals 0, bypass хоосон, force push/deletion хориглосон.
 - Шууд push татгалзсан нотолгоо: [`results/direct-push-rejected.txt`](./results/direct-push-rejected.txt).
 - PR #1-ийн self-review: [correctness/BVA](https://github.com/Delgermaa12/lab16-sqat-redo/pull/1#discussion_r4993872886) болон [test interaction](https://github.com/Delgermaa12/lab16-sqat-redo/pull/1#discussion_r4993893482) чиглэлийн 2 inline comment.
+- Бөглөсөн review checklist: [`review-checklist.md`](./review-checklist.md).
 
 ## Дүгнэлт
 
