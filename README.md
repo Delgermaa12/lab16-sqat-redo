@@ -36,7 +36,7 @@ EP, BVA, JUnit төлөвлөгөө: [`test-design.md`](./test-design.md). Ди�
 
 ## Coverage ба mutation
 
-Starter-ын JaCoCo үр дүн `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100% мөрийн хамралттай: [`results/jacoco-start.csv`](./results/jacoco-start.csv). Засварын дараах verify 26 тестийг алдаагүй ажиллуулж, Checkstyle болон JaCoCo-ийн 80%-ийн хаалгыг давсан.
+Starter-ын JaCoCo үр дүн `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100% мөрийн хамралттай: [`results/jacoco-start.csv`](./results/jacoco-start.csv). Засварын дараах эхний verify 26 тестийг алдаагүй ажиллуулж, Checkstyle болон JaCoCo-ийн 80%-ийн хаалгыг давсан. Нэмэлт random-search шалгалттай verify 27 тестийг алдаагүй ажиллуулсан: [`results/mvn-verify-optional.txt`](./results/mvn-verify-optional.txt).
 
 | Run | Generated | Killed | Score | Нотолгоо |
 |-----|----------:|-------:|------:|----------|
@@ -44,16 +44,22 @@ Starter-ын JaCoCo үр дүн `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100%
 | Boundary тестийн дараах эхний хэмжилт | 32 | 32 | 100% | [`results/pit-before.txt`](./results/pit-before.txt) |
 | Дахин хэмжсэн үр дүн | 32 | 32 | 100% | [`results/pit-after.txt`](./results/pit-after.txt) |
 
-`pit-before` ба `pit-after` хооронд production/test код өөрчлөгдөөгүй: дараах run нь дахин баталгаажуулалт. Boundary тестүүд нэмсний дараах эхний PIT хэмжилтээр surviving мутант 0 байсан тул PR #2-т нэмэлт тест зохиогоогүй. Starter-ын scan 31 мутант гаргасан бол зассан кодын scan 32 гаргасан; PIT-ийн тайланд Math mutator 4-өөс 5 болж, бусад мутаторын үүсгэсэн тоо ижил байна. Weekend илэрхийлэл `price * 20 / 100` болсон кодын хэмжилтэд энэ нэмэлт Math mutant орсон. PIT-ийн дэлгэрэнгүй тайланд `groupSize >= 10`-ийн changed-conditional-boundary мутант `groupDiscountWeekday()` тестээр алуулсан; `finalPriceAtGroupDiscountBoundary` 1, 9, 10 хүний утгаар босгыг нэмж шууд шалгана. Weekend нэмэгдлийн `+` мутантыг `weekendCostsMore()` алсан; үржүүлэх/хуваах мутантуудыг `finalPriceAtWeekendBoundary`-ийн яг үнийн assertion алсан.
+`pit-before` нь нэмэлт random-search тестээс өмнөх boundary suite-ийн хэмжилт; `pit-after` нь нэмэлт тест орсны дараах хэмжилт. Production код өөрчлөгдөөгүй, PIT-ийн 32 мутант хоёр хэмжилтэд бүгд алуулсан. Boundary тестүүдийн эхний хэмжилтэд surviving мутант 0 байсан тул нэмэлт random-search тест нь mutation score өсгөхөд шаардлагатай байсандаа биш, сонголтот property-based даалгаврыг гүйцэтгэхээр нэмэгдсэн. Starter-ын scan 31 мутант гаргасан бол зассан кодын scan 32 гаргасан; PIT-ийн тайланд Math mutator 4-өөс 5 болж, бусад мутаторын үүсгэсэн тоо ижил байна. Weekend илэрхийлэл `price * 20 / 100` болсон кодын хэмжилтэд энэ нэмэлт Math mutant орсон. PIT-ийн дэлгэрэнгүй тайланд `groupSize >= 10`-ийн changed-conditional-boundary мутант `groupDiscountWeekday()` тестээр алуулсан; `finalPriceAtGroupDiscountBoundary` 1, 9, 10 хүний утгаар босгыг нэмж шууд шалгана. Weekend нэмэгдлийн `+` мутантыг `weekendCostsMore()` алсан; үржүүлэх/хуваах мутантуудыг `finalPriceAtWeekendBoundary`-ийн яг үнийн assertion алсан.
 
 ## GitHub ба review
 
 - [PR #1 — тест, улаан CI, source-only засварууд](https://github.com/Delgermaa12/lab16-sqat-redo/pull/1) — merged.
-- [PR #2 — mutation болон тайлан](https://github.com/Delgermaa12/lab16-sqat-redo/pull/2) — тайлангийн өөрчлөлтийг энд оруулна.
+- [PR #2 — mutation болон тайлан](https://github.com/Delgermaa12/lab16-sqat-redo/pull/2) — нээлттэй; Actions-ийн `build` job account billing lock-оос шалтгаалан ажиллаагүй, merge хүлээгдэж байна.
 - `main` ruleset нь PR, `build` status check шаарддаг; approvals 0, bypass хоосон, force push/deletion хориглосон.
 - Шууд push татгалзсан нотолгоо: [`results/direct-push-rejected.txt`](./results/direct-push-rejected.txt).
 - PR #1-ийн self-review: [correctness/BVA](https://github.com/Delgermaa12/lab16-sqat-redo/pull/1#discussion_r4993872886) болон [test interaction](https://github.com/Delgermaa12/lab16-sqat-redo/pull/1#discussion_r4993893482) чиглэлийн 2 inline comment.
 - Бөглөсөн review checklist: [`review-checklist.md`](./review-checklist.md).
+
+## Нэмэлт туршилтууд
+
+Javadoc спецификацад тулгуурлан AI-аар `basePrice(5)=0`, `basePrice(6)=5000`, `basePrice(65)=4000`, `finalPrice(30,true,10)=10200` гэсэн дөрвөн тестийн жишээ үүсгэв. Эдгээр нь өөрийн BVA-ийн 5/6 насны зааг, 65 насны ангилал, амралтын өдөр ба бүлгийн хөнгөлөлтийн дарааллын шалгалттай давхцаж, гурван илэрсэн алдааг барихад хүрэлцэнэ. AI-ийн багцад -1/121 нас, 17/18 болон 120/121 насны зааг, groupSize 0/1 ба 9/10-ын шалгалтууд байгаагүй. Өөрийн BVA эдгээрийг нэмэлтээр хамарсан тул илүү бүрэн байв. Иймээс AI-аас гарсан жишээг шууд хуулалгүй спецификацийн бүх заагтай тулгаж шалгах шаардлагатай.
+
+Property-based сонголтоор `Random(1600L)` seed-тэй 1,000 давталтаар зөвшөөрөгдөх нас, weekend төлөв, бүлгийн хэмжээг шалгав. Үнэ сөрөг биш, амралтын өдрийн үнэ ажлын өдрийнхөөс бага биш, 10-аас дээш хүний хөнгөлөлттэй үнэ 9 хүний хөнгөлөлтгүй үнээс их биш байх шинжүүдийг шалгасан.
 
 ## Дүгнэлт
 

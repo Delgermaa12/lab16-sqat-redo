@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -132,5 +133,28 @@ class TicketPricingTest {
     @DisplayName("finalPrice: бүлгийн хөнгөлөлтийг амралтын нэмэгдлийн дараа тооцно")
     void groupDiscountFollowsWeekendIncrease() {
         assertEquals(10200, tp.finalPrice(30, true, 10));
+    }
+
+    @Test
+    @DisplayName("finalPrice: random-search property шалгалтууд")
+    void randomSearchPricingProperties() {
+        Random random = new Random(1600L);
+        for (int i = 0; i < 1000; i++) {
+            int age = random.nextInt(121);
+            boolean weekend = random.nextBoolean();
+            int groupSize = random.nextInt(30) + 1;
+            int price = tp.finalPrice(age, weekend, groupSize);
+            int weekdayPrice = tp.finalPrice(age, false, groupSize);
+
+            assertTrue(price >= 0, "Үнэ сөрөг байж болохгүй");
+            assertTrue(
+                    tp.finalPrice(age, true, groupSize) >= weekdayPrice,
+                    "Амралтын өдрийн үнэ ажлын өдрийнхөөс бага байж болохгүй");
+            if (groupSize >= 10) {
+                assertTrue(
+                        price <= tp.finalPrice(age, weekend, 9),
+                        "Бүлгийн хөнгөлөлттэй үнэ хөнгөлөлтгүй үнээс их байж болохгүй");
+            }
+        }
     }
 }
