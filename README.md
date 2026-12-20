@@ -44,7 +44,7 @@ Starter-ын JaCoCo үр дүн `LINE_MISSED=0`, `LINE_COVERED=18` буюу 100%
 | Boundary тестийн дараах эхний хэмжилт | 32 | 32 | 100% | [`results/pit-before.txt`](./results/pit-before.txt) |
 | Дахин хэмжсэн үр дүн | 32 | 32 | 100% | [`results/pit-after.txt`](./results/pit-after.txt) |
 
-`pit-before` ба `pit-after` хооронд production/test код өөрчлөгдөөгүй: дараах run нь дахин баталгаажуулалт. Эхний mutation run-д surviving мутант 0 байсан тул нэмэлт тест зохиогоогүй. Generated тоо starter-аас 31-ээс 32 болсон; PIT-ийн тайланд Math mutator 4-өөс 5 болж, бусад мутаторын үүсгэсэн тоо ижил байна. Шинэ weekend илэрхийлэл `price * 20 / 100` нь starter-ын `price / 20`-оос өөр арифметик мутантын боломж үүсгэсэн. PIT тайланд `groupSize >= 10` нөхцөлийн boundary mutant алуулсан; `finalPriceAtGroupDiscountBoundary` 9 ба 10 хүнийг шалгадаг. Weekend нөхцөлийн мутантуудыг weekend false/true утгаар яг үнэ шалгадаг `finalPriceAtWeekendBoundary` илрүүлнэ.
+`pit-before` ба `pit-after` хооронд production/test код өөрчлөгдөөгүй: дараах run нь дахин баталгаажуулалт. Эхний mutation run-д surviving мутант 0 байсан тул нэмэлт тест зохиогоогүй. Generated тоо starter-аас 31-ээс 32 болсон; PIT-ийн тайланд Math mutator 4-өөс 5 болж, бусад мутаторын үүсгэсэн тоо ижил байна. Шинэ weekend илэрхийлэл `price * 20 / 100`-ийн арифметик мутацын үр дүнтэй энэ зөрүү таарч байна. PIT-ийн дэлгэрэнгүй тайланд `groupSize >= 10`-ийн changed-conditional-boundary мутант `groupDiscountWeekday()` тестээр алуулсан; `finalPriceAtGroupDiscountBoundary` 1, 9, 10 хүний утгаар босгыг нэмж шууд шалгана. Weekend нэмэгдлийн `+` мутантыг `weekendCostsMore()` алсан; үржүүлэх/хуваах мутантуудыг `finalPriceAtWeekendBoundary`-ийн яг үнийн assertion алсан.
 
 ## GitHub ба review
 
