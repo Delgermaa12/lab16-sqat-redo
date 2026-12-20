@@ -33,8 +33,8 @@ Audit done.
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running mn.edu.must.sqat.TicketPricingTest
-[ERROR] Tests run: 26, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.277 s <<< FAILURE! -- in mn.edu.must.sqat.TicketPricingTest
-[ERROR] mn.edu.must.sqat.TicketPricingTest.groupDiscountFollowsWeekendIncrease -- Time elapsed: 0.010 s <<< FAILURE!
+[ERROR] Tests run: 26, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.252 s <<< FAILURE! -- in mn.edu.must.sqat.TicketPricingTest
+[ERROR] mn.edu.must.sqat.TicketPricingTest.groupDiscountFollowsWeekendIncrease -- Time elapsed: 0.009 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <10200> but was: <8925>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -89,7 +89,7 @@ org.opentest4j.AssertionFailedError: expected: <12000> but was: <10500>
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
 
-[ERROR] mn.edu.must.sqat.TicketPricingTest.basePriceAtSeniorBoundaries(int, int)[1] -- Time elapsed: 0.003 s <<< FAILURE!
+[ERROR] mn.edu.must.sqat.TicketPricingTest.basePriceAtSeniorBoundaries(int, int)[1] -- Time elapsed: 0.002 s <<< FAILURE!
 org.opentest4j.AssertionFailedError: expected: <4000> but was: <10000>
 	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
 	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
@@ -187,8 +187,8 @@ org.opentest4j.AssertionFailedError: expected: <5000> but was: <0>
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD FAILURE
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  3.776 s
-[INFO] Finished at: 2026-12-20T23:59:26+08:00
+[INFO] Total time:  3.407 s
+[INFO] Finished at: 2026-12-21T00:01:39+08:00
 [INFO] ------------------------------------------------------------------------
 [ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project lab16-final: There are test failures.
 [ERROR] 
